@@ -9,5 +9,20 @@ wheels/
 # Virtual environments
 .venv
 
-# environments variables
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Linters & type checkers
+.ruff_cache/
+.mypy_cache/
+
+# macOS
+.DS_Store
