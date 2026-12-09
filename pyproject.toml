@@ -1,0 +1,29 @@
+[project]
+name = "re-justmail"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "marischan888", email = "marischancql@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.0",
+    "httpx>=0.28.1",
+    "pathlib>=1.0.1",
+    "pydantic-settings>=2.16.3",
+    "pytest>=9.2.0",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+re-justmail = "re_justmail:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

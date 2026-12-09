@@ -1,0 +1,23 @@
+services:
+  re_justmail:
+    container_name: re_justmail
+    build:
+      context: ..
+      dockerfile: infra/re-justmail.Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+    command: uvicorn re_justmail.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ../src:/app/src
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health_check"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
