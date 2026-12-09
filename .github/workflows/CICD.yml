@@ -23,7 +23,6 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          python-version-file: .python-version
 
       - name: Check Formatting
         run: uv run --locked ruff format --check .
@@ -42,7 +41,6 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          python-version-file: .python-version
 
       - name: Scan Code with Bandit
         run: uv run --locked bandit -r src/
@@ -62,7 +60,6 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          python-version-file: .python-version
 
       - name: Run Tests
         run: uv run --locked pytest
@@ -79,7 +76,6 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          python-version-file: .python-version
 
       - name: Run Tests with Coverage
         run: |
