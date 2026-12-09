@@ -3,17 +3,23 @@ name = "re-justmail"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "marischan888", email = "marischancql@gmail.com" }
-]
+authors = [{ name = "marischan888", email = "marischancql@gmail.com" }]
 requires-python = ">=3.15"
+
 dependencies = [
-    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.0",
-    "httpx>=0.28.1",
-    "pathlib>=1.0.1",
-    "pydantic-settings>=2.16.3",
-    "pytest>=9.2.0",
-    "uvicorn>=0.54.0",
+  "fastapi[standard-no-fastapi-cloud-cli]>=0.165.0",
+  "pydantic-settings>=2.16.3",
+  "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+  "bandit>=1.9.4",
+  "httpx>=0.28.1",
+  "pip-audit>=2.10.1",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
 ]
 
 [project.scripts]
@@ -23,7 +29,11 @@ re-justmail = "re_justmail:main"
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
-[dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=re_justmail --cov-report=term-missing"
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
+skips = []

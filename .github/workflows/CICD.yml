@@ -1,0 +1,91 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  lint:
+    name: Ruff Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Check Formatting
+        run: uv run --locked ruff format --check .
+
+      - name: Run Ruff Linter
+        run: uv run --locked ruff check .
+
+  security:
+    name: Security Vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Scan Code with Bandit
+        run: uv run --locked bandit -r src/
+
+      - name: Audit Dependencies with pip-audit
+        run: uv export --no-dev --no-emit-project --format requirements-txt | uv run --locked pip-audit -r /dev/stdin
+
+  test:
+    name: Tests
+    needs: [lint, security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Run Tests
+        run: uv run --locked pytest
+
+  coverage:
+    name: Code Coverage
+    needs: [lint, security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Run Tests with Coverage
+        run: |
+          uv run --locked pytest \
+            --cov=re_justmail \
+            --cov-report=term-missing \
+            --cov-report=html:coverage_html \
+            --cov-fail-under=80
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage_html/
